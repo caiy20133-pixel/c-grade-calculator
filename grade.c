@@ -13,11 +13,14 @@ static void setup_console(void)
 
 static char get_grade(int score)
 {
-    if (score >= 90) return 'A';
-    else if (score >= 80) return 'B';
-    else if (score >= 70) return 'C';
-    else if (score >= 60) return 'D';
-    else return 'F';
+    switch (score / 10) {
+        case 10:
+        case 9: return 'A';
+        case 8: return 'B';
+        case 7: return 'C';
+        case 6: return 'D';
+        default: return 'F';
+    }
 }
 
 int main(void)
