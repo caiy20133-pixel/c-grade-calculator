@@ -63,10 +63,37 @@ static char get_grade(int score)
 
 int main(void)
 {
-    int score;
+    int count, score, highest = 0;
+    int grades[5] = {0};
+    long long sum = 0;
     setup_console();
-    printf("請輸入分數：");
-    if (!read_score(&score)) return 1;
-    printf("你的等第是 %c\n", get_grade(score));
+    printf("請輸入學生人數：");
+    for (;;) {
+        int result = read_integer(&count);
+        if (result == 0) return 1;
+        if (result == 1 && count > 0) break;
+        printf("人數必須是正整數，請重新輸入：");
+    }
+    for (int i = 0; i < count; ++i) {
+        char grade;
+        printf("請輸入第 %d 位學生的分數：", i + 1);
+        if (!read_score(&score)) return 1;
+        grade = get_grade(score);
+        printf("第 %d 位學生的等第是 %c\n", i + 1, grade);
+        sum += score;
+        if (score > highest) highest = score;
+        switch (grade) {
+            case 'A': ++grades[0]; break;
+            case 'B': ++grades[1]; break;
+            case 'C': ++grades[2]; break;
+            case 'D': ++grades[3]; break;
+            default: ++grades[4]; break;
+        }
+    }
+    printf("-----------------------\n");
+    printf("平均分數：%.2f\n", (double)sum / count);
+    printf("最高分：%d\n", highest);
+    printf("A:%d 人  B:%d 人  C:%d 人  D:%d 人  F:%d 人\n",
+           grades[0], grades[1], grades[2], grades[3], grades[4]);
     return 0;
 }
