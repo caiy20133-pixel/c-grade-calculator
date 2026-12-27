@@ -11,6 +11,15 @@ static void setup_console(void)
 #endif
 }
 
+static char get_grade(int score)
+{
+    if (score >= 90) return 'A';
+    else if (score >= 80) return 'B';
+    else if (score >= 70) return 'C';
+    else if (score >= 60) return 'D';
+    else return 'F';
+}
+
 int main(void)
 {
     int score;
@@ -20,6 +29,6 @@ int main(void)
         fprintf(stderr, "請輸入整數。\n");
         return 1;
     }
-    printf("你輸入的分數是 %d\n", score);
+    printf("你的等第是 %c\n", get_grade(score));
     return 0;
 }
